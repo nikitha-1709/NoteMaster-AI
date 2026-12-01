@@ -1,0 +1,1 @@
+-- Row Level Security policies will be added during Supabase setup.

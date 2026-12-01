@@ -1,0 +1,270 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteMaster AI | Dashboard</title>
+
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <div class="brand-text">
+                <h2>NoteMaster AI</h2>
+                <p>Smart workspace</p>
+            </div>
+        </div>
+
+        <div class="sidebar-heading">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="#top" class="nav-link active" id="dashboardNavBtn" data-filter="all">
+                <span class="nav-icon">▦</span><span>Dashboard</span>
+            </a>
+
+            <a href="#notesSection" class="nav-link" id="allNotesNavBtn" data-filter="all">
+                <span class="nav-icon">📝</span><span>All Notes</span>
+            </a>
+
+            <a href="#notesSection" class="nav-link" data-filter="pinned">
+                <span class="nav-icon">📌</span><span>Favorites</span>
+            </a>
+
+            <a href="#notesSection" class="nav-link" data-filter="archived">
+                <span class="nav-icon">📦</span><span>Archived</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-heading tools-heading">TOOLS</div>
+
+        <button class="nav-link sidebar-button" id="sidebarCreateBtn">
+            <span class="nav-icon">✨</span><span>AI Note Creator</span>
+        </button>
+
+        <div class="sidebar-promo">
+            <div class="promo-icon">✨</div>
+            <h3>Unlock AI Power</h3>
+            <p>Turn your notes into summaries and smart study materials.</p>
+            <button id="exploreAIButton" class="promo-button">Explore AI Features</button>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar" id="userAvatar">N</div>
+            <div class="user-info">
+                <strong id="userName">User</strong>
+                <span>Free Plan</span>
+            </div>
+        </div>
+
+        <button class="logout-button" id="logoutBtn">↪ Logout</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="top">
+
+        <!-- DASHBOARD -->
+        <section id="dashboardHome">
+            <header class="welcome-header">
+                <div class="welcome-content">
+                    <div class="welcome-badge">✨ YOUR PERSONAL KNOWLEDGE SPACE</div>
+                    <h1>Welcome back, <span id="welcomeName">User</span>!</h1>
+                    <p>Organize your thoughts, capture ideas, and let AI help you learn smarter.</p>
+                </div>
+
+                <button class="primary-button" id="createNoteBtn">
+                    <span>＋</span> Create New Note
+                </button>
+            </header>
+
+            <!-- STATS -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon purple-icon">📝</div>
+                        <span class="stat-label">All Notes</span>
+                    </div>
+                    <h2 id="totalNotes">0</h2><p>Your total notes</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon pink-icon">📌</div>
+                        <span class="stat-label">Favorites</span>
+                    </div>
+                    <h2 id="favoriteNotes">0</h2><p>Pinned notes</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue-icon">✨</div>
+                        <span class="stat-label">AI Summaries</span>
+                    </div>
+                    <h2 id="aiSummaries">0</h2><p>AI-generated summaries</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon orange-icon">📦</div>
+                        <span class="stat-label">Archived</span>
+                    </div>
+                    <h2 id="archivedNotes">0</h2><p>Archived notes</p>
+                </div>
+            </section>
+
+            <!-- NOTES -->
+            <section class="notes-section" id="notesSection">
+                <div class="notes-header">
+                    <div class="notes-title">
+                        <h2>My Notes</h2>
+                        <p>All your thoughts organized in one place.</p>
+                    </div>
+
+                    <div class="search-container">
+                        <span class="search-icon">⌕</span>
+                        <input type="text" id="searchInput" placeholder="Search your notes...">
+                    </div>
+                </div>
+
+                <div class="notes-toolbar">
+                    <div class="filter-tabs">
+                        <button class="filter-btn active" data-filter="all">All Notes</button>
+                        <button class="filter-btn" data-filter="recent">Recent</button>
+                        <button class="filter-btn" data-filter="pinned">Pinned</button>
+                        <button class="filter-btn" data-filter="archived">Archived</button>
+                    </div>
+
+                    <span class="notes-count"><span id="notesCount">0</span> notes</span>
+                </div>
+
+                <div id="notesGrid" class="notes-grid"></div>
+
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">📝</div>
+                    <h3 id="emptyStateTitle">No notes yet</h3>
+                    <p id="emptyStateMessage">Your workspace is empty. Create your first note.</p>
+                    <button class="primary-button" id="emptyCreateBtn">＋ Create Your First Note</button>
+                </div>
+            </section>
+        </section>
+
+        <!-- EDITOR -->
+        <section id="noteEditorSection" class="editor-section" style="display:none;">
+            <div class="editor-header">
+                <button class="back-button" id="backToDashboardBtn">← Back to Dashboard</button>
+                <span class="editor-label">Create a new note</span>
+            </div>
+
+            <div class="editor-card">
+
+                <!-- AI NOTE CREATOR -->
+                <div class="ai-creator-panel" id="aiCreatorPanel" style="display:none;">
+                    <div class="ai-creator-heading">
+                        <span>✨</span>
+                        <div>
+                            <h3>AI Note Creator</h3>
+                            <p>Enter a topic and let AI create organized notes for you.</p>
+                        </div>
+                    </div>
+
+                    <label for="aiTopic">Topic</label>
+                    <input type="text" id="aiTopic" placeholder="e.g. Database normalization">
+
+                    <div class="ai-creator-fields">
+                        <div>
+                            <label for="aiStyle">Note style</label>
+                            <select id="aiStyle">
+                                <option value="concise">Concise notes</option>
+                                <option value="detailed">Detailed notes</option>
+                                <option value="bullet">Bullet points</option>
+                                <option value="exam">Exam-focused notes</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="aiLevel">Difficulty</label>
+                            <select id="aiLevel">
+                                <option value="basic">Basic</option>
+                                <option value="intermediate" selected>Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="ai-button ai-generate-button" id="generateNotesBtn">
+                        ✨ Generate Notes
+                    </button>
+
+                    <div class="ai-generator-status" id="aiGeneratorStatus"></div>
+                </div>
+
+                <div class="editor-title-area">
+                    <label for="noteTitle">Note Title</label>
+                    <input type="text" id="noteTitle" placeholder="Enter your note title...">
+                </div>
+
+                <div class="editor-category-area">
+                    <label for="noteCategory">Category</label>
+                    <select id="noteCategory">
+                        <option value="General">General</option>
+                        <option value="Study">Study</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Work">Work</option>
+                        <option value="Ideas">Ideas</option>
+                        <option value="Projects">Projects</option>
+                        <option value="Research">Research</option>
+                    </select>
+                </div>
+
+                <div class="editor-content-area">
+                    <label for="noteContent">Your Note</label>
+                    <textarea id="noteContent" placeholder="Start writing your notes here..."></textarea>
+                </div>
+
+                <!-- SUMMARY -->
+                <div class="ai-summary-container" id="aiSummaryContainer" style="display:none;">
+                    <div class="ai-summary-heading">
+                        <span>✨</span><h3>AI Summary</h3>
+                    </div>
+                    <div id="aiSummaryText" class="ai-summary-text"></div>
+                </div>
+
+                <!-- EXPORT -->
+                <div class="export-actions" id="exportActions" style="display:none;">
+                    <span class="export-label">Export this note:</span>
+                    <button class="secondary-button" id="exportTxtBtn">📝 Download TXT</button>
+                    <button class="secondary-button" id="exportPdfBtn">📄 Download PDF</button>
+                </div>
+
+                <!-- SAVE ACTIONS -->
+                <div class="editor-actions">
+                    <button class="secondary-button" id="cancelNoteBtn">Cancel</button>
+                    <button class="ai-button" id="aiSummarizeBtn">✨ AI Summarize</button>
+                    <button class="primary-button" id="saveNoteBtn">Save Note</button>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/static/config.js"></script>
+
+<!-- PDF LIBRARY -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- DASHBOARD -->
+<script src="/static/dashboard.js"></script>
+</body>
+</html>
