@@ -3,7 +3,7 @@ services:
     name: notemaster-ai
     runtime: python
     buildCommand: pip install -r backend/requirements.txt
-    startCommand: gunicorn backend.app:app
+    startCommand: cd backend && gunicorn app:app
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
